@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css?family=Lato|Raleway|Rouge+Script");
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap");
 .has-vertically-aligned-content {
   display: flex;
   flex-direction: column;
@@ -50,12 +51,14 @@ html {
 
 
 .hero .title {
-  font-family: 'Rouge Script', sans-serif;
-  font-weight: 700;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
   transform: rotate(-2deg);
-  font-size: 5rem;
+  font-size: 5.5rem;
   padding-bottom: 5px;
   color: whitesmoke;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+  letter-spacing: 2px;
 }
 
 .hero .subtitle {
@@ -392,8 +395,11 @@ vertical-align: middle;
 .bismillah {
   margin: 25px;
   display: inline-block;
-  max-height: 50px;
+  max-height: 220px;
   vertical-align: middle;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(circle, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
 }
 
 #toTop {
@@ -555,6 +561,64 @@ body.preloader-site {
 
 .dusty-pink {color: #D8A9A8}
 .dusty-pink-lighter {color: #EDD2D1}
+
+/* Mobile Responsive Fixes */
+@media (max-width: 768px) {
+  .hero .title {
+    font-size: 3rem;
+  }
+  .hero .subtitle {
+    font-size: 1rem;
+    padding: 15px;
+  }
+  .hero .tempatwaktu {
+    font-size: 1rem;
+    padding-top: 15px;
+  }
+  .nama-lengkap {
+    font-size: 2rem;
+    line-height: 2.4rem;
+  }
+  .ampersand {
+    font-size: 3rem;
+    line-height: 3rem;
+  }
+  .tanggal-angka {
+    font-size: 3rem;
+  }
+  .main-content .section-title {
+    font-size: 1.2rem;
+  }
+  .main-content .section-light,
+  .main-content .section-dark,
+  .main-content .section-darker {
+    padding: 40px 20px;
+  }
+  .bismillah {
+    max-height: 120px;
+  }
+  #hitungmundur {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+  #hitungmundur li {
+    font-size: 0.9rem;
+  }
+  .btn-whatsapp,
+  .btn-cta {
+    width: 180px;
+    height: 55px;
+    font-size: 1rem;
+  }
+  .section-map iframe {
+    height: 250px;
+  }
+  .tile.is-ancestor {
+    flex-direction: column;
+  }
+}
 .dusty-pink-lightest {color: #F4E2E2}
 .dusty-pink-darker {color: #BC8887}
 .dusty-pink-darkest {color: #996E6D}
@@ -565,7 +629,7 @@ body.preloader-site {
 
 
 .foto1 {
-  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/beatriz-perez-moya-M2T1j-6Fn8w-unsplash.jpg");
+  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/photo_1_2026-04-08_00-46-42.jpg");
   background-size: cover;
   background-position: center;
   background-repeat:no-repeat;
@@ -574,7 +638,7 @@ body.preloader-site {
 
 
 .foto2 {
-  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/evelina-friman-hw_sKmjb0ns-unsplash.jpg");
+  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/photo_2_2026-04-08_00-46-42.jpg");
   background-size: cover;
   background-position: center;
   background-repeat:no-repeat;
@@ -582,7 +646,7 @@ body.preloader-site {
 }
 
 .foto3 {
-  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/jeremy-wong-weddings-464ps_nOflw-unsplash.jpg");
+  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/photo_3_2026-04-08_00-46-42.jpg");
   background-size: cover;
   background-position: top;
   background-repeat:no-repeat;
@@ -590,7 +654,7 @@ body.preloader-site {
 }
 
 .foto4 {
-  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/jeremy-wong-weddings-K8KiCHh4WU4-unsplash.jpg");
+  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/photo_4_2026-04-08_00-46-42.jpg");
   background-size: cover;
   background-position: top;
   background-repeat:no-repeat;
@@ -598,18 +662,18 @@ body.preloader-site {
 }
 
 .foto5 {
-  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/nathan-dumlao-5BB_atDT4oA-unsplash.jpg");
+  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/photo_2026-04-08_00-51-57.jpg");
   background-size: cover;
-  background-position: center;
+  background-position: center 30%;
   background-repeat:no-repeat;
   min-height: 24rem;
 }
 
 
 .foto6 {
-  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/samantha-gades-x40Q9jrEVT0-unsplash.jpg");
+  background-image: linear-gradient(rgba(95, 2, 2, 0.5), rgba(48, 47, 47, 0.9)), url("../image/photo_6_2026-04-08_00-46-42.jpg");
   background-size: cover;
-  background-position: center;
+  background-position: top;
   background-repeat:no-repeat;
   min-height: 24rem;
 }

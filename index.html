@@ -323,6 +323,7 @@
                       <p class="subtitle-foto">
                         First met at <a href="https://google.com" target="_blank">Place Name</a>
                       </p> -->
+
                     </div>
                   </article>
                 </div>
@@ -392,8 +393,16 @@
               </button>
             </div>
 
-            <!-- Wishes Display -->
-            <div id="wishesList" style="max-width: 700px; margin: 0 auto; text-align: left;"></div>
+            <!-- Wishes Carousel -->
+            <!-- Wishes Carousel -->
+            <div style="max-width: 600px; margin: 0 auto; position: relative; padding: 0 50px;">
+              <button id="wishPrev" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #996E6D; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.4rem; cursor: pointer; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">&#8249;</button>
+              <div id="wishesCarousel" style="overflow: hidden; border-radius: 16px;">
+                <div id="wishesList" style="display: flex; transition: transform 0.5s ease;"></div>
+              </div>
+              <button id="wishNext" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: #996E6D; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.4rem; cursor: pointer; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">&#8250;</button>
+              <div id="wishDots" style="text-align: center; margin-top: 16px;"></div>
+            </div>
 
             <div class="space40px"></div>
             <div data-aos="fade-up" data-aos-easing="linear">
@@ -464,24 +473,54 @@
       }
 
       function createWishCard(wish) {
-        return '<div style="background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(153,110,109,0.15); border-left: 4px solid #996E6D;">' +
-          '<div style="display: flex; align-items: center; margin-bottom: 8px;">' +
-          '<div style="width: 40px; height: 40px; border-radius: 50%; background: #996E6D; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 600; margin-right: 12px;">' +
+        return '<div style="min-width: 100%; flex-shrink: 0; box-sizing: border-box; padding: 8px;">' +
+          '<div style="background: white; border-radius: 16px; padding: 28px 32px; box-shadow: 0 4px 20px rgba(153,110,109,0.18); border-left: 5px solid #996E6D; min-height: 140px;">' +
+          '<div style="display: flex; align-items: center; margin-bottom: 14px;">' +
+          '<div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #996E6D, #c28285); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 600; margin-right: 14px; flex-shrink: 0;">' +
           sanitize(wish.name.charAt(0).toUpperCase()) +
           '</div>' +
           '<div>' +
-          '<strong style="color: #996E6D; font-size: 1.05rem;">' + sanitize(wish.name) + '</strong>' +
-          '<div style="color: #aaa; font-size: 0.8rem;">' + sanitize(wish.date) + '</div>' +
+          '<strong style="color: #996E6D; font-size: 1.15rem; display: block;">' + sanitize(wish.name) + '</strong>' +
+          '<span style="color: #bbb; font-size: 0.8rem;">' + sanitize(wish.date) + '</span>' +
           '</div>' +
           '</div>' +
-          '<p style="color: #555; font-size: 1rem; line-height: 1.6; margin: 0;">' + sanitize(wish.message) + '</p>' +
-          '</div>';
+          '<p style="color: #555; font-size: 1.05rem; line-height: 1.7; margin: 0; font-style: italic;">"' + sanitize(wish.message) + '"</p>' +
+          '</div></div>';
+      }
+
+      var currentSlide = 0;
+      var totalSlides = 0;
+      var autoSlideTimer;
+
+      function updateDots() {
+        var html = '';
+        for (var i = 0; i < totalSlides; i++) {
+          var bg = i === currentSlide ? '#996E6D' : '#d4a5a5';
+          html += '<span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: ' + bg + '; margin: 0 4px; transition: background 0.3s;"></span>';
+        }
+        $('#wishDots').html(html);
+      }
+
+      function goToSlide(index) {
+        if (totalSlides === 0) return;
+        currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+        $('#wishesList').css('transform', 'translateX(-' + (currentSlide * 100) + '%)');
+        updateDots();
+      }
+
+      function startAutoSlide() {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = setInterval(function() {
+          goToSlide(currentSlide + 1);
+        }, 4000);
       }
 
       function renderWishes(wishes) {
         var $list = $('#wishesList');
         if (wishes.length === 0) {
-          $list.html('<p style="text-align: center; color: #aaa; font-style: italic;">Be the first to send your wishes!</p>');
+          $list.html('<div style="min-width: 100%; flex-shrink: 0; text-align: center; padding: 40px 0;"><p style="color: #aaa; font-style: italic; font-size: 1.1rem;">Be the first to send your wishes!</p></div>');
+          totalSlides = 0;
+          $('#wishDots').html('');
           return;
         }
         var html = '';
@@ -489,7 +528,20 @@
           html += createWishCard(wishes[i]);
         }
         $list.html(html);
+        totalSlides = wishes.length;
+        currentSlide = 0;
+        goToSlide(0);
+        startAutoSlide();
       }
+
+      $('#wishPrev').on('click', function() {
+        goToSlide(currentSlide - 1);
+        startAutoSlide();
+      });
+      $('#wishNext').on('click', function() {
+        goToSlide(currentSlide + 1);
+        startAutoSlide();
+      });
 
       // Listen for wishes in real-time from Firebase
       db.ref('wishes').on('value', function (snapshot) {

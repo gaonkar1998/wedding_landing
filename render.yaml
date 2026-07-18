@@ -1,0 +1,16 @@
+# Render Blueprint for the Akshata & Suraj wedding invitation.
+# This is a static site (plain HTML/CSS/JS), so no build step is required.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: akshata-suraj-wedding
+    runtime: static
+    # No build tooling needed for a static site.
+    buildCommand: "echo 'No build step required'"
+    # index.html lives at the repo root, so publish the root folder.
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: "public, max-age=3600"

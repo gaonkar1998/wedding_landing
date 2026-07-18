@@ -1,0 +1,7 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local preview/screenshot artifacts
+*_preview.png
+gallery_crop.png

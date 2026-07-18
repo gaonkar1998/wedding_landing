@@ -85,11 +85,6 @@
                 Location
               </a>
             </div>
-            <div class="navbar-item">
-              <a class="navbar-item" href="#rsvp">
-                Wishes
-              </a>
-            </div>
           </div>
         </div>
       </nav>
@@ -177,9 +172,6 @@
                 </li>
                 <li>
                   <a href="#lokasi">Location</a>
-                </li>
-                <li>
-                  <a href="#rsvp">Wishes</a>
                 </li>
               </ul>
             </div>
@@ -402,64 +394,6 @@
         </div>
     </section>
     <!-- End Tentang [Calon Mempelai Wanita] and [Calon Mempelai [Pria] -->
-
-    <!-- Begin RSVP Content -->
-    <section class="section-dark contact" id="rsvp">
-      <div class="container">
-        <div class="columns is-multiline">
-          <div class="column is-12 prolog">
-            <span class="section-eyebrow" style="color: var(--gold-light);">Send them your love</span>
-            <h1 class="title has-text-centered section-title" data-aos="fade-up" data-aos-easing="linear">Wishes &amp; Blessings</h1>
-          </div>
-          <div class="column is-12 prolog has-text-centered" data-aos="fade-up" data-aos-easing="linear">
-            <p class="h2 subtitle">
-              Share your blessings and warm wishes for the couple.
-            </p>
-
-            <!-- Wishes Form -->
-            <div class="wishes-form" style="max-width: 500px; margin: 0 auto 40px auto;">
-              <div class="field">
-                <input class="input" type="text" id="wishName" placeholder="Your Name"
-                  style="border-radius: 8px; border: 2px solid #d4a5a5; padding: 12px; font-size: 1rem; margin-bottom: 12px; width: 100%; font-family: inherit;">
-              </div>
-              <div class="field">
-                <textarea class="textarea" id="wishMessage" placeholder="Write your wishes here..."
-                  style="border-radius: 8px; border: 2px solid #d4a5a5; padding: 12px; font-size: 1rem; margin-bottom: 16px; width: 100%; min-height: 100px; resize: vertical; font-family: inherit;"></textarea>
-              </div>
-              <button type="button" class="button" id="submitWish"
-                style="background-color: #996E6D; color: white; font-size: 1.1rem; border-radius: 10px; padding: 10px 40px; border: none; cursor: pointer; font-family: inherit;">
-                <i class="fas fa-heart"></i>&nbsp;&nbsp;Send Wishes
-              </button>
-            </div>
-
-            <!-- Wishes Carousel -->
-            <!-- Wishes Carousel -->
-            <div style="max-width: 600px; margin: 0 auto; position: relative; padding: 0 50px;">
-              <button id="wishPrev" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); background: #996E6D; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.4rem; cursor: pointer; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">&#8249;</button>
-              <div id="wishesCarousel" style="overflow: hidden; border-radius: 16px;">
-                <div id="wishesList" style="display: flex; transition: transform 0.5s ease;"></div>
-              </div>
-              <button id="wishNext" style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: #996E6D; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.4rem; cursor: pointer; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">&#8250;</button>
-              <div id="wishDots" style="text-align: center; margin-top: 16px;"></div>
-            </div>
-
-            <div class="space40px"></div>
-            <div data-aos="fade-up" data-aos-easing="linear">
-              <img src="image/divider-leaves.png" class="divider has-text-centered" alt="~~~">
-            </div>
-            <div class="space40px"></div>
-            <p class="h2 subtitle" data-aos="fade-up" data-aos-easing="linear">
-              With love,
-              <br>
-              Akshata & Suraj
-            </p>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-    <!-- End RSVP Content -->
   </div>
   <!-- End Main Content -->
 
@@ -486,9 +420,6 @@
   <link href="https://cdn.rawgit.com/michalsnik/aos/2.1.1/dist/aos.css" rel="stylesheet">
   <script src="https://cdn.rawgit.com/michalsnik/aos/2.1.1/dist/aos.js"></script>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script>
     AOS.init({
       easing: "ease-out",
@@ -515,146 +446,6 @@
         });
       });
     })();
-  </script>
-
-  <!-- Wishes Script -->
-  <script>
-    // =============================================
-    // FIREBASE CONFIG - Replace with your own!
-    // Go to https://console.firebase.google.com
-    // 1. Create a new project
-    // 2. Go to Project Settings > General > Your apps > Web app
-    // 3. Copy the firebaseConfig object and paste below
-    // 4. Go to Realtime Database > Create Database > Start in test mode
-    // =============================================
-     const firebaseConfig = {
-    apiKey: "AIzaSyDtRoM5vSKu0jNtQ6bXzcN-tgD221y32Yo",
-    authDomain: "wedding-7e773.firebaseapp.com",
-    databaseURL: "https://wedding-7e773-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "wedding-7e773",
-    storageBucket: "wedding-7e773.firebasestorage.app",
-    messagingSenderId: "394028370587",
-    appId: "1:394028370587:web:e1f52154533abc27e0d43e",
-    measurementId: "G-R73F5N9YL4"
-  };
-
-    firebase.initializeApp(firebaseConfig);
-    var db = firebase.database();
-
-    $(document).ready(function () {
-
-      function sanitize(str) {
-        var div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-      }
-
-      function createWishCard(wish) {
-        return '<div style="min-width: 100%; flex-shrink: 0; box-sizing: border-box; padding: 8px;">' +
-          '<div style="background: white; border-radius: 16px; padding: 28px 32px; box-shadow: 0 4px 20px rgba(153,110,109,0.18); border-left: 5px solid #996E6D; min-height: 140px;">' +
-          '<div style="display: flex; align-items: center; margin-bottom: 14px;">' +
-          '<div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #996E6D, #c28285); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 600; margin-right: 14px; flex-shrink: 0;">' +
-          sanitize(wish.name.charAt(0).toUpperCase()) +
-          '</div>' +
-          '<div>' +
-          '<strong style="color: #996E6D; font-size: 1.15rem; display: block;">' + sanitize(wish.name) + '</strong>' +
-          '<span style="color: #bbb; font-size: 0.8rem;">' + sanitize(wish.date) + '</span>' +
-          '</div>' +
-          '</div>' +
-          '<p style="color: #555; font-size: 1.05rem; line-height: 1.7; margin: 0; font-style: italic;">"' + sanitize(wish.message) + '"</p>' +
-          '</div></div>';
-      }
-
-      var currentSlide = 0;
-      var totalSlides = 0;
-      var autoSlideTimer;
-
-      function updateDots() {
-        var html = '';
-        for (var i = 0; i < totalSlides; i++) {
-          var bg = i === currentSlide ? '#996E6D' : '#d4a5a5';
-          html += '<span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: ' + bg + '; margin: 0 4px; transition: background 0.3s;"></span>';
-        }
-        $('#wishDots').html(html);
-      }
-
-      function goToSlide(index) {
-        if (totalSlides === 0) return;
-        currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
-        $('#wishesList').css('transform', 'translateX(-' + (currentSlide * 100) + '%)');
-        updateDots();
-      }
-
-      function startAutoSlide() {
-        clearInterval(autoSlideTimer);
-        autoSlideTimer = setInterval(function() {
-          goToSlide(currentSlide + 1);
-        }, 4000);
-      }
-
-      function renderWishes(wishes) {
-        var $list = $('#wishesList');
-        if (wishes.length === 0) {
-          $list.html('<div style="min-width: 100%; flex-shrink: 0; text-align: center; padding: 40px 0;"><p style="color: #aaa; font-style: italic; font-size: 1.1rem;">Be the first to send your wishes!</p></div>');
-          totalSlides = 0;
-          $('#wishDots').html('');
-          return;
-        }
-        var html = '';
-        for (var i = wishes.length - 1; i >= 0; i--) {
-          html += createWishCard(wishes[i]);
-        }
-        $list.html(html);
-        totalSlides = wishes.length;
-        currentSlide = 0;
-        goToSlide(0);
-        startAutoSlide();
-      }
-
-      $('#wishPrev').on('click', function() {
-        goToSlide(currentSlide - 1);
-        startAutoSlide();
-      });
-      $('#wishNext').on('click', function() {
-        goToSlide(currentSlide + 1);
-        startAutoSlide();
-      });
-
-      // Listen for wishes in real-time from Firebase
-      db.ref('wishes').on('value', function (snapshot) {
-        var wishes = [];
-        snapshot.forEach(function (child) {
-          wishes.push(child.val());
-        });
-        renderWishes(wishes);
-      });
-
-      $('#submitWish').on('click', function (e) {
-        e.preventDefault();
-        var name = $('#wishName').val().trim();
-        var message = $('#wishMessage').val().trim();
-
-        if (!name || !message) {
-          $('#wishName').css('border-color', name ? '#d4a5a5' : '#E34234');
-          $('#wishMessage').css('border-color', message ? '#d4a5a5' : '#E34234');
-          return;
-        }
-
-        var now = new Date();
-        var wish = {
-          name: name,
-          message: message,
-          date: now.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' }),
-          timestamp: now.getTime()
-        };
-
-        // Push wish to Firebase
-        db.ref('wishes').push(wish);
-
-        $('#wishName').val('').css('border-color', '#d4a5a5');
-        $('#wishMessage').val('').css('border-color', '#d4a5a5');
-      });
-    });
   </script>
 </body>
 
